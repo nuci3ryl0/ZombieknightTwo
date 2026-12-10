@@ -1,39 +1,34 @@
 package com.example.zombieknight.game
 
-
-
-
-
 open class Entity(size: Vec2) {
     val rect = Rect(Vec2(0f, 0f), size)
     var texture: Texture? = null
     var flipH = false
     var currentSprite = 0f
 
-    fun showTexture(texture: Texture){
+    fun showTexture(texture: Texture) {
         this.texture = texture
     }
 
-    fun setTopLeft(pos : Vec2){
+    fun setTopLeft(pos: Vec2) {
         rect.pos.x = pos.x
         rect.pos.y = pos.y
-
-    }
-    fun setBottomLeft(pos: Vec2){
-        val newPos = pos - Vec2(0f, rect.pos.y)
-        setTopLeft(newPos)
     }
 
-    fun draw(surface: Surface){
+    fun setBottomLeft(pos: Vec2) {
+        setTopLeft(Vec2(pos.x, pos.y - rect.size.y))
+    }
+
+    fun draw(surface: Surface) {
         val tex = texture ?: return
+        surface.drawImage(tex, rect, flipH)
     }
 
-    fun animate(frames : List<Texture>, speed: Float) : Boolean {
+    fun animate(frames: List<Texture>, speed: Float): Boolean {
         var finished = false
         if (currentSprite < frames.size - 1) {
             currentSprite += speed
-        }else{
-
+        } else {
             currentSprite = 0f
             finished = true
         }
@@ -41,16 +36,16 @@ open class Entity(size: Vec2) {
         return finished
     }
 
-    companion object{
+    fun addSound(name: String): Sound = Assets.sound(name)
+
+    companion object {
         const val WINDOW_WIDTH = 1280f
 
         const val WINDOW_HEIGHT = 736f
 
-        fun loadFrame(folder: String, base: String, count: Int) = Assets.frames(folder, base, count)
+        fun loadFrames(folder: String, base: String, count: Int) = Assets.frames(folder, base, count)
 
-        fun loadTiles(folder:String, count: Int) = Assets.tiles(folder, count)
-
+        fun loadTiles(folder: String, count: Int) = Assets.tiles(folder, count)
     }
-
 
 }
